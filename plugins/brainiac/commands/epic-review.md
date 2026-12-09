@@ -147,7 +147,7 @@ brainiac epic-review --finalize-round <findings.json> [--brain-root <path to the
 One verb, in this order, each step reporting what it did: **validate** (the schema, and
 `validateConsidered` against the plan's prior-post ids — a round that omits a prior claim is
 refused here) → **write** `.brainiac/reviews/EPIC-####.json` → **commit** it (`-f`, hooks run) →
-**readiness** (refresh + commit the in-repo readiness record) → **push** the epic branch →
+**readiness** (refresh + commit the in-repo readiness record; skipped while `tasks.md` has unticked tasks, which it names) → **push** the epic branch →
 **comment** (EDIT the existing verdict comment on the PR — a new one only when none exists; no gh /
 non-GitHub / no PR prints the rendered comment for pasting) → **reconcile** (needs
 `--brain-root`; without it the verb prints the exact `brainiac dev-review reconcile` command to run
