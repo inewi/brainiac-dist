@@ -58,6 +58,7 @@ Five ways requirements have failed in practice (reflect: `spec-ambiguous`):
 
 - EPIC IDs are minted from `registry/ids.json` via `brainiac id mint EPIC`
 - INIT IDs are minted from `registry/ids.json` via `brainiac id mint INIT`
+- BL IDs (backlog items) are minted by `brainiac backlog add`
 - IDs are sequential, zero-padded to 4 digits (EPIC-0001, INIT-0003)
 - Never hand-write an ID. Always mint.
 - Minting is collision-free across devboxes: with an `origin` configured, every mint reserves
