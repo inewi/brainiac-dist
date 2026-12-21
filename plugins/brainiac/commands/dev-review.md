@@ -171,7 +171,8 @@ grounded inventory (`.brainiac/steering/`) wherever it settles the question:
   pre-diff, so it is the stage that PREVENTS that instead of discovering it.
 - **Technical schema fits repo reality** — do the proposed types, migrations, and
   interfaces match the repo's actual conventions and dependencies, not an assumed
-  ideal?
+  ideal? If the work adds an EF migration, `design.md`'s `## Data / contracts` must say
+  `EF migration: yes` (it drives the repo's Jira label); add the line if it is missing.
 - **Contracts consumable** — for every `[repo:name]` cross-repo annotation, can the
   declared consumer actually reach and use what the producer publishes, in the shape
   it publishes it?

@@ -212,7 +212,9 @@ scope that reuses an existing flow's action verb. When any is present:
    here (presence only, never content). Nothing cites a precedent? Delete the section.
 
 Write `## Approach`, `## Affected symbols` (cite stable names, mark NEW/MODIFY),
-and `## Data / contracts`. Fill the `## Screen structures` section:
+and `## Data / contracts`. When the repo's work adds an EF migration, write the line
+`EF migration: yes` in `## Data / contracts` — it is what makes brainiac label the repo's Jira
+task at design time and at every later stage. Fill the `## Screen structures` section:
 
 - If wireframes/mockups exist: enrich with layout details, element references,
   and state annotations from those artifacts.

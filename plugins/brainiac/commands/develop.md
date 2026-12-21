@@ -238,6 +238,17 @@ past it, or a status brainiac never touches). `needs-human` (exit 4) or an error
 developer plainly (missing `BRAINIAC_JIRA_USER_*` variables: `brainiac jira login` names them) and **continue** — Jira never
 blocks a task.
 
+Then re-check the repo's configured Jira label (`references.json` `jira.labelRules`; e.g. a
+migration label for an epic that adds an EF migration) — same login, no prompt, one line:
+
+```bash
+brainiac jira label --json --repo "<repo>" --root "<brain>"
+```
+
+`added` → say it in one line. `already`, `not-needed`, `no-rule` or `not-linked` (exit 2) → say
+nothing. `unreadable` (exit 4) or an error → tell the developer plainly and **continue**. It
+only ever adds a label, never removes one, and nothing waits on it.
+
 Stamp the start so handoff can record a real duration. Pass `--epic` (namespaces the marker) and
 the **same `--repo`** you will pass to handoff below, or the duration is silently lost:
 
@@ -426,10 +437,11 @@ review queue and link the PR:
 
 ```bash
 brainiac jira transition --to in-review --json --repo "<repo>"
+brainiac jira label --json --repo "<repo>" --root "<brain>"
 brainiac jira link-pr --pr <the PR URL> --repo "<repo>"
 ```
 
-Same reporting as P8: `moved`/`created` in one line, `not-linked`/`skipped` silent,
+Same reporting as P8: `moved`/`created`/`added` in one line, `not-linked`/`skipped` silent,
 `needs-human` or an error loud — and the finalize stands either way. A human reviewer takes the
 task on from there; brainiac never moves it to the done status.
 
