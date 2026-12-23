@@ -235,7 +235,7 @@ brainiac jira transition --to in-progress --json --repo "<repo>"
 
 `moved` → say it in one line. `not-linked` (exit 2) or `skipped` → say nothing (already there,
 past it, or a status brainiac never touches). `needs-human` (exit 4) or an error → tell the
-developer plainly (missing `BRAINIAC_JIRA_USER_*` variables: `brainiac jira login` names them) and **continue** — Jira never
+developer plainly (missing `BRAINIAC_JIRA_*` variables: `brainiac jira login` names them) and **continue** — Jira never
 blocks a task.
 
 Then re-check the repo's configured Jira label (`references.json` `jira.labelRules`; e.g. a
