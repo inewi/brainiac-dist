@@ -173,7 +173,8 @@ Print the verdict. If `blocked`, tell the operator plainly: `handoff --finalize-
 will refuse until the critical findings are fixed and re-reviewed — or they pass
 `--override-review-block "<reason>"`, which records the reason durably (PR comment + epic
 amendment stamp). A blocked verdict also outlives a `/brainiac:revise`: re-run this command to
-clear it.
+clear it. One that says `agent-review: not validated` stays: only another agent-review run
+clears it, and its PR comment has the command.
 
 This is the ONE review of the epic end: the PR review lane runs only when someone posts
 `/brainiac review`, and a locally developed epic is not sent to the broker host for a second one.
