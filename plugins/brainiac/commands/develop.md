@@ -258,7 +258,9 @@ brainiac task-start --task-id <TASK_ID> --epic EPIC-#### --repo "<repo>"
 
 Then run the inner loop. Pass the repo's commands to every `develop` verb below: `--descriptor
 <file>` (the broker's sandbox descriptor JSON: build/test commands and caps) or, when the repo
-has none, `--attest-test "<your suite command>"` (+ `--attest-build "<cmd>"`).
+has none, `--attest-test "<your suite command>"` (+ `--attest-build "<cmd>"`). The variables a
+descriptor lists in `env` are read in the brain checkout it lies in; pass `--brain-root <brain checkout>`
+when you use a copy of the file.
 
 1. **Brief** — the task brief the broker hands its agent, built from this checkout's spec, plus
    the repo's `.claude/rules` and the skills they name:
